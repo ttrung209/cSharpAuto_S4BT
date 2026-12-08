@@ -3,683 +3,1329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cSharpAuto_S4BT — C# Playwright Automation Framework Guide</title>
+  <title>CSHARPAUTO Docs — C# Playwright Automation Framework</title>
   <style>
+    /* ============================================================
+       Binance-Inspired Design System (Obsidian + Gold #FCD535)
+       ============================================================ */
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #273449;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --red: #f87171;
-      --red-soft: rgba(248, 113, 113, 0.14);
-      --purple: #a78bfa;
-      --code-bg: #070d19;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --bg: #181A20;
+      --bg-deep: #0B0E11;
+      --surface: #1E2329;
+      --surface-hover: #2B3139;
+      --border: #2B3139;
+      --border-strong: #3B424D;
+      --text: #EAECEF;
+      --text-secondary: #B7BDC6;
+      --muted: #848E9C;
+      --gold: #FCD535;
+      --gold-hover: #F0B90B;
+      --gold-soft: rgba(252, 213, 53, 0.12);
+      --gold-text: #181A20;
+      --green: #0ECB81;
+      --green-soft: rgba(14, 203, 129, 0.12);
+      --red: #F6465D;
+      --red-soft: rgba(246, 70, 93, 0.12);
+      --blue: #3861FB;
+      --blue-soft: rgba(56, 97, 251, 0.15);
+      --code-bg: #0B0E11;
       --radius: 12px;
-      --sidebar-w: 280px;
+      --radius-sm: 8px;
+      --header-h: 64px;
+      --sidebar-w: 256px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.12);
-      --green: #16a34a;
-      --green-soft: rgba(22, 163, 74, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, 0.12);
-      --purple: #7c3aed;
-      --code-bg: #0f172a;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --bg: #FAFAFA;
+      --bg-deep: #F5F5F5;
+      --surface: #FFFFFF;
+      --surface-hover: #F5F5F5;
+      --border: #EAECEF;
+      --border-strong: #D6DBE2;
+      --text: #1E2329;
+      --text-secondary: #474D57;
+      --muted: #707A8A;
+      --gold: #FCD535;
+      --gold-hover: #F0B90B;
+      --gold-soft: rgba(240, 185, 11, 0.14);
+      --gold-text: #181A20;
+      --green: #03A66D;
+      --green-soft: rgba(3, 166, 109, 0.12);
+      --red: #CF304A;
+      --red-soft: rgba(207, 48, 74, 0.12);
+      --code-bg: #181A20;
+      --shadow: 0 8px 24px rgba(24, 26, 32, 0.08);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      display: flex;
-      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sidebar */
-    aside.sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: var(--sidebar-w);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 22px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-      z-index: 20;
-    }
-    .brand {
+    a { color: inherit; }
+
+    /* ============================================================
+       Top Binance Navigation Header
+       ============================================================ */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .theme-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .search-box {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.86rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-    nav.toc {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    nav.toc a {
-      text-decoration: none;
-      color: var(--muted);
-      padding: 8px 11px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: background 0.15s, color 0.15s;
-    }
-    nav.toc a:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    nav.toc a.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--muted);
+      padding: 0 24px;
+      gap: 16px;
+      backdrop-filter: blur(12px);
     }
 
-    /* Main Content */
-    main {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      padding: 36px clamp(20px, 4vw, 56px) 80px;
-      max-width: 1120px;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-width: 0;
     }
-    section.doc-section {
-      margin-bottom: 52px;
-      scroll-margin-top: 24px;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
     }
-    .hero {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+
+    .brand-wordmark {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(252, 213, 53, 0.25);
+    }
+
+    [data-theme="light"] .brand-wordmark,
+    [data-theme="light"] .brand-tag {
+      color: #C99400;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+
+    .top-nav a:hover { color: var(--gold); }
+    [data-theme="light"] .top-nav a:hover { color: #C99400; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      margin-bottom: 40px;
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      height: 36px;
+      transition: border-color 0.15s;
     }
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      letter-spacing: -0.025em;
+
+    .search-trigger:focus-within { border-color: var(--gold); }
+
+    .search-trigger input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      outline: none;
+      font-size: 0.84rem;
+      width: 190px;
     }
-    .hero p {
-      margin: 0 0 18px;
+
+    .search-trigger input::placeholder { color: var(--muted); }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
       color: var(--muted);
-      max-width: 760px;
-      font-size: 1.02rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-    .badge {
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--gold);
+      color: var(--gold-text);
+      font-size: 0.85rem;
       font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
     }
-    .badge.green { background: var(--green-soft); color: var(--green); border-color: rgba(34, 197, 94, 0.3); }
-    .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
 
-    h2 {
-      font-size: 1.5rem;
-      margin: 0 0 14px;
-      padding-bottom: 10px;
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-gold:active { transform: translateY(1px); }
+
+    .btn-lg { height: 44px; padding: 0 22px; font-size: 0.92rem; border-radius: 10px; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-outline:hover { background: var(--surface-hover); border-color: var(--gold); }
+
+    /* ============================================================
+       Binance Market-Style Metrics Ticker Strip
+       ============================================================ */
+    .ticker-bar {
+      background: var(--bg-deep);
       border-bottom: 1px solid var(--border);
-      letter-spacing: -0.015em;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    h3 {
-      font-size: 1.12rem;
-      margin: 24px 0 10px;
-      color: var(--accent);
-    }
-    p { margin: 0 0 14px; }
 
-    /* Cards & Grids */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 18px 0 24px;
+    .ticker-bar::-webkit-scrollbar { display: none; }
+
+    .ticker-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 0.8rem;
     }
-    .card {
+
+    .ticker-label { color: var(--muted); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.04em; }
+    .ticker-val { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ticker-up { color: var(--green); font-weight: 700; font-size: 0.76rem; }
+    .ticker-gold { color: var(--gold); font-weight: 700; font-size: 0.76rem; }
+    [data-theme="light"] .ticker-gold { color: #C99400; }
+
+    /* ============================================================
+       Workspace Layout (Sticky Left Rail + Main Content)
+       ============================================================ */
+    .layout {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    aside.rail {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      border-right: 1px solid var(--border);
+      padding: 24px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .rail-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 12px 6px;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    nav.toc a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-secondary);
+      padding: 9px 12px 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.toc a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    nav.toc a.active {
+      background: var(--surface);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    [data-theme="light"] nav.toc a.active { color: #C99400; }
+
+    nav.toc a.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--gold);
+    }
+
+    .rail-card {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .rail-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* ============================================================
+       Main Content Column
+       ============================================================ */
+    main.content {
+      padding: 36px clamp(20px, 4vw, 52px) 96px;
+      min-width: 0;
+    }
+
+    /* Hero Split Section (Binance Homepage Aesthetic) */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    [data-theme="light"] .hero-eyebrow { color: #C99400; }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero h1 span { color: var(--gold); }
+    [data-theme="light"] .hero h1 span { color: #C99400; }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin: 0 0 24px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat-num.green { color: var(--green); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); }
+
+    /* Hero Right Widget (Binance Market/Order Panel Style) */
+    .widget-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .widget-tabs {
+      display: flex;
+      gap: 18px;
+    }
+
+    .widget-tab {
+      background: none;
+      border: none;
+      padding: 4px 0 12px;
+      margin-bottom: -13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .widget-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--gold);
+    }
+
+    .widget-panel { display: none; }
+    .widget-panel.active { display: block; }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Sections */
+    section.doc-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 84px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    [data-theme="light"] .sec-num { color: #C99400; }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 24px 0 10px;
+      color: var(--text);
+    }
+
+    p { margin: 0 0 14px; color: var(--text-secondary); }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .f-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
+      transition: border-color 0.15s, transform 0.15s;
     }
-    .card h4 { margin: 0 0 6px; font-size: 0.98rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
 
-    /* Callouts */
-    .callout {
-      border-left: 4px solid var(--accent);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      border-radius: 0 var(--radius) var(--radius) 0;
-      padding: 14px 18px;
-      margin: 18px 0;
-      font-size: 0.92rem;
+    .f-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+    .f-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
     }
-    .callout.tip { border-left-color: var(--green); }
-    .callout.warn { border-left-color: var(--amber); }
-    .callout strong { display: block; margin-bottom: 4px; }
+
+    [data-theme="light"] .f-icon { color: #C99400; }
+
+    .f-card h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--text); }
+    .f-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
 
     /* Diagrams */
     .diagram-box {
-      background: var(--surface);
+      background: var(--bg-deep);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       margin: 18px 0;
       overflow-x: auto;
     }
+
     .diagram-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 
-    /* Directory Tree */
-    .tree {
+    /* Callouts */
+    .callout {
+      display: flex;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .callout.green { border-left-color: var(--green); }
+    .callout strong { color: var(--text); }
+
+    /* Interactive Tree */
+    .tree-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      overflow-x: auto;
+      overflow: hidden;
     }
-    .tree-row {
+
+    .tree-toolbar {
       display: flex;
       justify-content: space-between;
-      gap: 18px;
-      padding: 4px 6px;
-      border-radius: 6px;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    .tree-row:hover { background: var(--surface-2); }
-    .tree-path { white-space: pre; color: var(--text); }
-    .tree-dir { color: var(--accent); font-weight: 700; }
-    .tree-desc { color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.82rem; text-align: right; }
 
-    /* Code blocks */
-    .code-wrap {
+    .tree-list {
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+
+    .tree-row:hover { background: var(--surface-hover); }
+    .tree-path { white-space: pre; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .tree-dir { color: var(--gold); font-weight: 700; }
+    [data-theme="light"] .tree-dir { color: #C99400; }
+    .tree-desc {
+      font-family: "IBM Plex Sans", -apple-system, sans-serif;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    .ext {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .ext.cs { color: var(--green); border-color: rgba(14, 203, 129, 0.3); }
+    .ext.json { color: var(--gold); border-color: rgba(252, 213, 53, 0.3); }
+    .ext.html { color: var(--red); border-color: rgba(246, 70, 93, 0.3); }
+
+    /* Binance Underline Tabs */
+    .bn-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin: 18px 0 16px;
+    }
+
+    .bn-tab {
       position: relative;
-      margin: 14px 0 22px;
+      background: none;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .bn-tab:hover { color: var(--text); }
+    .bn-tab.active { color: var(--text); font-weight: 700; }
+
+    .bn-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: -1px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--gold);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Code Blocks */
+    .code-wrap {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--code-bg);
+      margin: 14px 0 20px;
     }
+
     .code-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.78rem;
-      color: #94a3b8;
+      padding: 9px 14px;
+      background: #14181E;
+      border-bottom: 1px solid #262C36;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: #848E9C;
     }
+
     .copy-btn {
-      background: rgba(56, 189, 248, 0.14);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(252, 213, 53, 0.12);
+      color: #FCD535;
+      border: 1px solid rgba(252, 213, 53, 0.32);
       border-radius: 6px;
       padding: 4px 10px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s;
     }
-    .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
+
+    .copy-btn:hover { background: rgba(252, 213, 53, 0.24); }
+
     pre {
       margin: 0;
       padding: 16px;
       overflow-x: auto;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
+      color: #EAECEF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
       line-height: 1.55;
     }
+
     code:not(pre code) {
-      background: var(--surface-2);
+      background: var(--surface-hover);
       border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84em;
-      color: var(--accent);
+      font-size: 0.83em;
+      color: var(--gold);
     }
 
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0 24px;
+    [data-theme="light"] code:not(pre code) { color: #B47B00; }
+
+    /* Binance Market-Style Data Tables */
+    .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
-      font-size: 0.88rem;
+      overflow-x: auto;
+      margin: 16px 0 24px;
     }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
     th, td {
       text-align: left;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
+
     th {
-      background: var(--surface-2);
-      font-size: 0.78rem;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--bg-deep);
+    }
+
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .tag-green {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    .tag-red {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    /* Interactive CLI Command Builder (Binance Order-Form Inspired) */
+    .builder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0 24px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      margin-bottom: 6px;
     }
-    tr:last-child td { border-bottom: none; }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 16px 0 12px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+    .field select {
+      width: 100%;
+      height: 40px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      font-size: 0.86rem;
       font-weight: 600;
+      outline: none;
+    }
+
+    .field select:focus { border-color: var(--gold); }
+
+    .builder-output {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .builder-output code {
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
+      color: #FCD535 !important;
+      font-size: 0.86rem;
+      word-break: break-all;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 16px;
       font-size: 0.84rem;
-      cursor: pointer;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
     }
-    .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; }
+      .top-nav { display: none; }
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
 
-    /* Do / Dont */
-    .do { color: var(--green); font-weight: 700; }
-    .dont { color: var(--red); font-weight: 700; }
-
-    @media (max-width: 900px) {
-      aside.sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-      body { flex-direction: column; }
-      main { margin-left: 0; padding: 24px 18px 60px; }
-      .tree-row { flex-direction: column; gap: 2px; }
-      .tree-desc { text-align: left; padding-left: 16px; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.rail {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .search-trigger input { width: 120px; }
+      .tree-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .tree-desc { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
+  <!-- Top Binance-Style Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="#top">
+        <!-- Geometric Diamond Emblem -->
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3L21.2 8.2L11.8 17.6L6.6 12.4L16 3Z" fill="#FCD535"/>
+          <path d="M25.4 12.4L20.2 17.6L16 13.4L11.8 17.6L16 21.8L25.4 12.4Z" fill="#F0B90B"/>
+          <path d="M16 29L10.8 23.8L20.2 14.4L25.4 19.6L16 29Z" fill="#FCD535"/>
+          <path d="M6.6 19.6L10.8 15.4L14.2 18.8L10 23L6.6 19.6Z" fill="#F0B90B"/>
+          <rect x="13.8" y="13.8" width="4.4" height="4.4" transform="rotate(45 16 16)" fill="#FCD535"/>
+        </svg>
+        <span class="brand-wordmark">CSHARPAUTO</span>
+        <span class="brand-tag">S4BT DOCS</span>
+      </a>
+      <nav class="top-nav">
+        <a href="#architecture">Architecture</a>
+        <a href="#structure">Structure</a>
+        <a href="#lifecycle">BrowserPool</a>
+        <a href="#utilities">Utilities</a>
+        <a href="#new-page">Add Page</a>
+        <a href="#cli-ci">CLI Builder</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search-trigger">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search docs..." />
+        <span class="kbd">⌘K</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button">Light</button>
+      <a class="btn-gold" href="#cli-ci">Run Tests</a>
+    </div>
+  </header>
+
+  <!-- Live Market-Ticker Style Framework Telemetry Strip -->
+  <div class="ticker-bar" aria-label="Framework metrics">
+    <div class="ticker-item"><span class="ticker-label">RUNTIME</span><span class="ticker-val">.NET 11.0</span><span class="ticker-gold">C# Latest</span></div>
+    <div class="ticker-item"><span class="ticker-label">ENGINE</span><span class="ticker-val">Playwright 1.52</span><span class="ticker-up">Auto-Wait</span></div>
+    <div class="ticker-item"><span class="ticker-label">RUNNER</span><span class="ticker-val">NUnit 4.3</span><span class="ticker-up">Parallel All</span></div>
+    <div class="ticker-item"><span class="ticker-label">VERIFIED SUITE</span><span class="ticker-val">11 / 11</span><span class="ticker-up">+100.0% PASS</span></div>
+    <div class="ticker-item"><span class="ticker-label">WALL-CLOCK</span><span class="ticker-val">11.78s</span><span class="ticker-up">2–3s pooled</span></div>
+    <div class="ticker-item"><span class="ticker-label">BUILD POLICY</span><span class="ticker-val">0 Warnings</span><span class="ticker-gold">Strict Mode</span></div>
+  </div>
+
+  <div class="layout" id="top">
+    <!-- Sticky Left Rail -->
+    <aside class="rail">
       <div>
-        <div class="brand-title">cSharpAuto_S4BT</div>
-        <div class="brand-sub">Engineering Guideline v2.0</div>
-      </div>
-      <button class="theme-btn" id="themeToggle" type="button">Light</button>
-    </div>
-
-    <input class="search-box" id="searchInput" type="search" placeholder="Filter sections or utilities..." />
-
-    <nav class="toc" id="toc">
-      <a href="#architecture">1. Architecture Overview</a>
-      <a href="#structure">2. Project Structure</a>
-      <a href="#lifecycle">3. BrowserPool &amp; Lifecycle</a>
-      <a href="#configuration">4. Configuration &amp; Envs</a>
-      <a href="#pom">5. Page Object Model Guide</a>
-      <a href="#utilities">6. Utilities &amp; Reporting</a>
-      <a href="#new-page">7. Adding a New Test Page</a>
-      <a href="#cli-ci">8. CLI, Debugging &amp; CI/CD</a>
-      <a href="#best-practices">9. Best Practices Checklist</a>
-    </nav>
-
-    <div class="sidebar-footer">
-      Stack: .NET 11 &bull; Playwright .NET &bull; NUnit 4<br />
-      Self-contained offline handbook
-    </div>
-  </aside>
-
-  <main>
-    <header class="hero">
-      <h1>C# Web Automation Framework Guideline</h1>
-      <p>
-        Complete architectural blueprint, folder structure conventions, utility API reference, and onboarding manual
-        for <strong>cSharpAuto_S4BT</strong> — a parallel-safe, high-speed Playwright + NUnit automation framework.
-      </p>
-      <div class="badges">
-        <span class="badge">.NET 11 / C#</span>
-        <span class="badge">Playwright for .NET 1.52</span>
-        <span class="badge">NUnit 4 Parallel</span>
-        <span class="badge green">Worker BrowserPool</span>
-        <span class="badge green">Built-in HTML Reporter</span>
-        <span class="badge amber">TreatWarningsAsErrors</span>
-      </div>
-    </header>
-
-    <!-- 1. ARCHITECTURE -->
-    <section class="doc-section" id="architecture">
-      <h2>1. Architecture Overview</h2>
-      <p>
-        The framework enforces a strict <strong>separation of concerns</strong> across two projects inside
-        <code>cSharpAuto_S4BT.sln</code>: a reusable automation engine (<code>CSharpAuto.Framework</code>) and an
-        expressive test specification layer (<code>CSharpAuto.Tests</code>). Tests never call raw CSS selectors or manage
-        browser processes directly.
-      </p>
-
-      <div class="diagram-box">
-        <svg viewBox="0 0 880 340" width="860" xmlns="http://www.w3.org/2000/svg" aria-label="Layered Framework Architecture">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-            </marker>
-          </defs>
-          <!-- Layer 1: Tests -->
-          <rect x="20" y="16" width="600" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="40" y="42" fill="#38bdf8" font-size="14" font-weight="700" font-family="sans-serif">Test Layer (tests/CSharpAuto.Tests)</text>
-          <text x="40" y="62" fill="#cbd5e1" font-size="12" font-family="monospace">LoginTests • InventoryTests • CheckoutE2ETests • SauceDemoTestBase • AssemblyHooks</text>
-
-          <!-- Layer 2: POM -->
-          <rect x="20" y="102" width="600" height="62" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
-          <text x="40" y="128" fill="#a78bfa" font-size="14" font-weight="700" font-family="sans-serif">Page Object Layer (Pages/SauceDemo &amp; BasePage)</text>
-          <text x="40" y="148" fill="#cbd5e1" font-size="12" font-family="monospace">SauceDemoApp Facade • LoginPage • InventoryPage • CartPage • Checkout Pages</text>
-
-          <!-- Layer 3: Core Runtime & Drivers -->
-          <rect x="20" y="188" width="600" height="62" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="40" y="214" fill="#22c55e" font-size="14" font-weight="700" font-family="sans-serif">Core Engine &amp; Driver Pooling (BaseTest • Drivers)</text>
-          <text x="40" y="234" fill="#cbd5e1" font-size="12" font-family="monospace">BrowserPool (Worker Reuse) • BrowserFactory (Chromium/Firefox/WebKit) • Isolated IBrowserContext</text>
-
-          <!-- Layer 4: Browser -->
-          <rect x="20" y="274" width="600" height="50" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
-          <text x="40" y="304" fill="#e2e8f0" font-size="13" font-weight="700" font-family="sans-serif">Playwright Engine &rarr; Target Web Application (https://www.saucedemo.com)</text>
-
-          <!-- Side Column: Cross-cutting -->
-          <rect x="650" y="16" width="210" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x="668" y="42" fill="#f59e0b" font-size="13" font-weight="700" font-family="sans-serif">Configuration</text>
-          <text x="668" y="64" fill="#cbd5e1" font-size="11.5" font-family="monospace">ConfigManager</text>
-          <text x="668" y="82" fill="#cbd5e1" font-size="11.5" font-family="monospace">TestSettings.Validate()</text>
-          <text x="668" y="98" fill="#94a3b8" font-size="11" font-family="monospace">JSON + ENV Overrides</text>
-
-          <rect x="650" y="124" width="210" height="96" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="668" y="150" fill="#38bdf8" font-size="13" font-weight="700" font-family="sans-serif">Utilities Suite</text>
-          <text x="668" y="170" fill="#cbd5e1" font-size="11.5" font-family="monospace">RetryHelper • WaitHelper</text>
-          <text x="668" y="188" fill="#cbd5e1" font-size="11.5" font-family="monospace">NetworkInterceptor</text>
-          <text x="668" y="206" fill="#cbd5e1" font-size="11.5" font-family="monospace">StorageState • DataFactory</text>
-
-          <rect x="650" y="236" width="210" height="88" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="668" y="262" fill="#22c55e" font-size="13" font-weight="700" font-family="sans-serif">Diagnostics &amp; Reports</text>
-          <text x="668" y="282" fill="#cbd5e1" font-size="11.5" font-family="monospace">StepLogger • HtmlReport</text>
-          <text x="668" y="300" fill="#cbd5e1" font-size="11.5" font-family="monospace">Screenshots &amp; Traces</text>
-          <text x="668" y="316" fill="#94a3b8" font-size="11" font-family="monospace">Console/PageError Capture</text>
-
-          <!-- Vertical arrows -->
-          <line x1="320" y1="78" x2="320" y2="100" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-          <line x1="320" y1="164" x2="320" y2="186" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-          <line x1="320" y1="250" x2="320" y2="272" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-
-          <!-- Horizontal connectors -->
-          <line x1="620" y1="54" x2="648" y2="54" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="620" y1="145" x2="648" y2="165" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="620" y1="226" x2="648" y2="270" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
-        </svg>
+        <div class="rail-group-title">Core Guide</div>
+        <nav class="toc" id="toc">
+          <a href="#architecture" class="active">01. Architecture</a>
+          <a href="#structure">02. Project Structure</a>
+          <a href="#lifecycle">03. BrowserPool Lifecycle</a>
+          <a href="#configuration">04. Configuration &amp; Envs</a>
+          <a href="#pom">05. Page Object Model</a>
+          <a href="#utilities">06. Utilities &amp; Reporting</a>
+          <a href="#new-page">07. Add New Test Page</a>
+          <a href="#cli-ci">08. CLI Builder &amp; CI/CD</a>
+          <a href="#best-practices">09. Best Practices</a>
+        </nav>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <h4>Zero-Flake Web-First Assertions</h4>
-          <p><code>BasePage</code> exposes Playwright's auto-retrying <code>Assertions.Expect(...)</code> wrappers instead of brittle manual sleeps.</p>
+      <div class="rail-card">
+        <strong>Offline Ready</strong>
+        Zero external CDNs. Open <code>docs/framework-guide.html</code> anytime in Chrome, Safari, or JetBrains Rider.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Hero Split -->
+      <section class="hero">
+        <div>
+          <div class="hero-eyebrow"><span class="hero-dot"></span> Production-Grade C# Automation</div>
+          <h1>Build <span>Ultra-Fast</span>, Zero-Flake Web Tests in C#</h1>
+          <p class="hero-desc">
+            Engineering blueprint for <strong>cSharpAuto_S4BT</strong> — combining worker-level
+            <code>BrowserPool</code> reuse, strict Page Object architecture, network interception, and
+            self-contained HTML test execution reports.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-gold btn-lg" href="#cli-ci">Launch CLI Builder</a>
+            <a class="btn-outline" href="#utilities">Explore Utilities</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="stat-num green">11 / 11</div><div class="stat-lbl">SauceDemo Tests Passing</div></div>
+            <div><div class="stat-num">11.78s</div><div class="stat-lbl">Full Parallel Run</div></div>
+            <div><div class="stat-num">6</div><div class="stat-lbl">Built-in Utility Modules</div></div>
+          </div>
         </div>
-        <div class="card">
-          <h4>High-Speed Parallelism</h4>
-          <p><code>BrowserPool</code> reuses browser binaries per parallel worker while giving every test an isolated <code>IBrowserContext</code>.</p>
+
+        <!-- Quick-Start Widget -->
+        <div class="widget-card">
+          <div class="widget-head">
+            <div class="widget-tabs">
+              <button class="widget-tab active" data-wtab="w-run" type="button">Quick Run</button>
+              <button class="widget-tab" data-wtab="w-debug" type="button">Headed Debug</button>
+              <button class="widget-tab" data-wtab="w-report" type="button">HTML Report</button>
+            </div>
+            <span class="status-pill">READY</span>
+          </div>
+
+          <div class="widget-panel active" id="w-run">
+            <div class="code-wrap" style="margin:0;">
+              <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>dotnet build
+./scripts/install-browsers.sh chromium
+dotnet test</code></pre>
+            </div>
+          </div>
+
+          <div class="widget-panel" id="w-debug">
+            <div class="code-wrap" style="margin:0;">
+              <div class="code-head"><span>Watch Live Browser</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>HEADLESS=false SLOW_MO=200 TRACE_MODE=Always \
+  dotnet test --filter "Category=E2E"</code></pre>
+            </div>
+          </div>
+
+          <div class="widget-panel" id="w-report">
+            <div class="code-wrap" style="margin:0;">
+              <div class="code-head"><span>Open Execution Report</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>open TestArtifacts/reports/test-report.html</code></pre>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h4>Automatic Failure Diagnostics</h4>
-          <p>Failed tests automatically save full-page PNG screenshots, Playwright Trace <code>.zip</code> bundles, console errors, and step timelines.</p>
+      </section>
+
+      <!-- 01. ARCHITECTURE -->
+      <section class="doc-section" id="architecture">
+        <div class="sec-head">
+          <h2><span class="sec-num">01</span>Architecture Overview</h2>
         </div>
-        <div class="card">
-          <h4>Strict Code Quality</h4>
-          <p><code>Directory.Build.props</code> enforces nullable reference types, latest C# analyzers, and <code>TreatWarningsAsErrors</code>.</p>
+        <p>
+          The solution separates reusable automation infrastructure (<code>src/CSharpAuto.Framework</code>) from
+          domain test specifications (<code>tests/CSharpAuto.Tests</code>). Tests interact exclusively through typed
+          Page Objects, fluent facades, and utility services — never raw selectors or browser process code.
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 880 340" width="860" xmlns="http://www.w3.org/2000/svg" aria-label="Layered Framework Architecture">
+            <defs>
+              <marker id="bnArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#FCD535" />
+              </marker>
+            </defs>
+            <rect x="20" y="16" width="600" height="62" rx="10" fill="#1E2329" stroke="#FCD535" stroke-width="1.5"/>
+            <text x="40" y="42" fill="#FCD535" font-size="14" font-weight="700" font-family="sans-serif">Test Layer (tests/CSharpAuto.Tests)</text>
+            <text x="40" y="62" fill="#EAECEF" font-size="12" font-family="monospace">LoginTests • InventoryTests • CheckoutE2ETests • SauceDemoTestBase • AssemblyHooks</text>
+
+            <rect x="20" y="102" width="600" height="62" rx="10" fill="#1E2329" stroke="#F0B90B" stroke-width="1.5"/>
+            <text x="40" y="128" fill="#F0B90B" font-size="14" font-weight="700" font-family="sans-serif">Page Object Layer (Pages/SauceDemo &amp; BasePage)</text>
+            <text x="40" y="148" fill="#EAECEF" font-size="12" font-family="monospace">SauceDemoApp Facade • LoginPage • InventoryPage • CartPage • Checkout Pages</text>
+
+            <rect x="20" y="188" width="600" height="62" rx="10" fill="#1E2329" stroke="#0ECB81" stroke-width="1.5"/>
+            <text x="40" y="214" fill="#0ECB81" font-size="14" font-weight="700" font-family="sans-serif">Core Engine &amp; Driver Pooling (BaseTest • Drivers)</text>
+            <text x="40" y="234" fill="#EAECEF" font-size="12" font-family="monospace">BrowserPool (Worker Reuse) • BrowserFactory (Chromium/Firefox/WebKit) • Isolated Context</text>
+
+            <rect x="20" y="274" width="600" height="50" rx="10" fill="#181A20" stroke="#3B424D" stroke-width="1.5"/>
+            <text x="40" y="304" fill="#EAECEF" font-size="13" font-weight="700" font-family="sans-serif">Playwright Engine &rarr; Target Web Application (https://www.saucedemo.com)</text>
+
+            <rect x="650" y="16" width="210" height="92" rx="10" fill="#1E2329" stroke="#FCD535" stroke-width="1.4"/>
+            <text x="668" y="42" fill="#FCD535" font-size="13" font-weight="700" font-family="sans-serif">Configuration</text>
+            <text x="668" y="64" fill="#EAECEF" font-size="11.5" font-family="monospace">ConfigManager</text>
+            <text x="668" y="82" fill="#EAECEF" font-size="11.5" font-family="monospace">TestSettings.Validate()</text>
+            <text x="668" y="98" fill="#848E9C" font-size="11" font-family="monospace">JSON + ENV Overrides</text>
+
+            <rect x="650" y="124" width="210" height="96" rx="10" fill="#1E2329" stroke="#0ECB81" stroke-width="1.4"/>
+            <text x="668" y="150" fill="#0ECB81" font-size="13" font-weight="700" font-family="sans-serif">Utilities Suite</text>
+            <text x="668" y="170" fill="#EAECEF" font-size="11.5" font-family="monospace">RetryHelper • WaitHelper</text>
+            <text x="668" y="188" fill="#EAECEF" font-size="11.5" font-family="monospace">NetworkInterceptor</text>
+            <text x="668" y="206" fill="#EAECEF" font-size="11.5" font-family="monospace">StorageState • DataFactory</text>
+
+            <rect x="650" y="236" width="210" height="88" rx="10" fill="#1E2329" stroke="#F0B90B" stroke-width="1.4"/>
+            <text x="668" y="262" fill="#F0B90B" font-size="13" font-weight="700" font-family="sans-serif">Diagnostics &amp; Reports</text>
+            <text x="668" y="282" fill="#EAECEF" font-size="11.5" font-family="monospace">StepLogger • HtmlReport</text>
+            <text x="668" y="300" fill="#EAECEF" font-size="11.5" font-family="monospace">Screenshots &amp; Traces</text>
+            <text x="668" y="316" fill="#848E9C" font-size="11" font-family="monospace">Console/PageError Hooks</text>
+
+            <line x1="320" y1="78" x2="320" y2="100" stroke="#FCD535" stroke-width="2" marker-end="url(#bnArrow)"/>
+            <line x1="320" y1="164" x2="320" y2="186" stroke="#FCD535" stroke-width="2" marker-end="url(#bnArrow)"/>
+            <line x1="320" y1="250" x2="320" y2="272" stroke="#FCD535" stroke-width="2" marker-end="url(#bnArrow)"/>
+
+            <line x1="620" y1="54" x2="648" y2="54" stroke="#FCD535" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="620" y1="145" x2="648" y2="165" stroke="#0ECB81" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="620" y1="226" x2="648" y2="270" stroke="#F0B90B" stroke-width="1.4" stroke-dasharray="4 3"/>
+          </svg>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. PROJECT STRUCTURE -->
-    <section class="doc-section" id="structure">
-      <h2>2. Project Structure &amp; Responsibilities</h2>
-      <p>
-        Every directory has a single clear responsibility so new engineers know immediately where to add pages,
-        utilities, test data, or specs.
-      </p>
+        <div class="feature-grid">
+          <div class="f-card">
+            <div class="f-icon">⚡</div>
+            <h4>Worker BrowserPool</h4>
+            <p>Reuses running browser processes per parallel worker with ~15ms isolated <code>IBrowserContext</code> spin-up.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">✓</div>
+            <h4>Web-First Assertions</h4>
+            <p>Auto-retrying <code>ExpectVisibleAsync</code>, <code>ExpectTextAsync</code>, and <code>ExpectUrlAsync</code> eliminate flakiness.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">◈</div>
+            <h4>Self-Contained Reports</h4>
+            <p>Generates <code>TestArtifacts/reports/test-report.html</code> with step durations, errors, screenshots, and traces.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">⛨</div>
+            <h4>Strict Compile Quality</h4>
+            <p><code>Directory.Build.props</code> enforces nullable checks, latest analyzers, and <code>TreatWarningsAsErrors</code>.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="tree">
-        <div class="tree-row"><span class="tree-path"><span class="tree-dir">cSharpAuto_S4BT/</span></span><span class="tree-desc">Solution root</span></div>
-        <div class="tree-row"><span class="tree-path">├── cSharpAuto_S4BT.sln</span><span class="tree-desc">Visual Studio / Rider / dotnet solution</span></div>
-        <div class="tree-row"><span class="tree-path">├── Directory.Build.props</span><span class="tree-desc">Shared .NET 11, Nullable, &amp; TreatWarningsAsErrors settings</span></div>
-        <div class="tree-row"><span class="tree-path">├── .editorconfig</span><span class="tree-desc">Consistent C#, JSON, HTML, and YAML code formatting rules</span></div>
-        <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">docs/ci.sample.yml</span></span><span class="tree-desc">GitHub Actions pipeline template (copy to .github/workflows/ci.yml)</span></div>
-        <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">docs/framework-guide.html</span></span><span class="tree-desc">This interactive architecture &amp; usage handbook</span></div>
-        <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">scripts/install-browsers.sh</span></span><span class="tree-desc">Cross-arch macOS/Linux browser installer (no PowerShell required)</span></div>
-        <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">src/CSharpAuto.Framework/</span></span><span class="tree-desc">Reusable automation library (no test-case coupling)</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Base/</span></span><span class="tree-desc">BasePage (actions + web-first Expect) &amp; BaseTest (lifecycle hooks)</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Config/</span></span><span class="tree-desc">TestSettings (with Validate()) &amp; ConfigManager (JSON + ENV loader)</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Drivers/</span></span><span class="tree-desc">BrowserFactory &amp; thread-safe BrowserPool lease manager</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Pages/SauceDemo/</span></span><span class="tree-desc">App-scoped Page Objects + lazy SauceDemoApp facade</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Reporting/</span></span><span class="tree-desc">StepLogger, TestRunRecorder &amp; self-contained HtmlReportGenerator</span></div>
-        <div class="tree-row"><span class="tree-path">│   └── <span class="tree-dir">Utils/</span></span><span class="tree-desc">RetryHelper, WaitHelper, NetworkInterceptor, StorageStateManager, TestDataFactory, ArtifactHelper</span></div>
-        <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">tests/CSharpAuto.Tests/</span></span><span class="tree-desc">Executable NUnit 4 test suite</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── AssemblyHooks.cs</span><span class="tree-desc">[SetUpFixture] disposes BrowserPool &amp; generates HTML report</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── appsettings.json</span><span class="tree-desc">Default runtime configuration</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── appsettings.staging.json</span><span class="tree-desc">Sample environment override (activated via TEST_ENV=staging)</span></div>
-        <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">TestData/</span></span><span class="tree-desc">Static accounts / domain fixtures (SauceDemoUsers.cs)</span></div>
-        <div class="tree-row"><span class="tree-path">│   └── <span class="tree-dir">SauceDemo/</span></span><span class="tree-desc">SauceDemoTestBase, LoginTests, InventoryTests, CheckoutE2ETests</span></div>
-        <div class="tree-row"><span class="tree-path">└── <span class="tree-dir">TestArtifacts/</span> (gitignored)</span><span class="tree-desc">Generated reports/, screenshots/, traces/, videos/, auth/</span></div>
-      </div>
-    </section>
+      <!-- 02. STRUCTURE -->
+      <section class="doc-section" id="structure">
+        <div class="sec-head">
+          <h2><span class="sec-num">02</span>Project Structure &amp; Responsibilities</h2>
+        </div>
+        <p>Every folder has a single clear boundary so adding new applications, page objects, or utilities stays predictable.</p>
 
-    <!-- 3. LIFECYCLE & BROWSER POOL -->
-    <section class="doc-section" id="lifecycle">
-      <h2>3. BrowserPool &amp; Parallel Test Lifecycle</h2>
-      <p>
-        In Playwright for .NET, <code>IPlaywright</code> and <code>IBrowser</code> objects are <strong>not thread-safe for
-        concurrent calls</strong>, yet launching a brand-new Chromium OS process per test is slow.
-        <code>BrowserPool</code> solves both problems with a thread-safe <strong>exclusive lease pattern</strong>:
-      </p>
+        <div class="tree-box">
+          <div class="tree-toolbar">
+            <span>REPOSITORY BLUEPRINT &mdash; cSharpAuto_S4BT</span>
+            <span>40 tracked files</span>
+          </div>
+          <div class="tree-list">
+            <div class="tree-row"><span class="tree-path"><span class="tree-dir">cSharpAuto_S4BT/</span></span><span class="tree-desc">Solution root</span></div>
+            <div class="tree-row"><span class="tree-path">├── cSharpAuto_S4BT.sln</span><span class="tree-desc">Visual Studio / Rider / dotnet solution</span></div>
+            <div class="tree-row"><span class="tree-path">├── Directory.Build.props</span><span class="tree-desc">Centralized .NET 11, Nullable &amp; TreatWarningsAsErrors</span></div>
+            <div class="tree-row"><span class="tree-path">├── .editorconfig</span><span class="tree-desc">Code style rules for C#, JSON, HTML, YAML</span></div>
+            <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">docs/framework-guide.html</span> <span class="ext html">HTML</span></span><span class="tree-desc">This Binance-styled interactive handbook</span></div>
+            <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">docs/ci.sample.yml</span> <span class="ext">YML</span></span><span class="tree-desc">GitHub Actions workflow template (copy to .github/workflows/ci.yml)</span></div>
+            <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">scripts/install-browsers.sh</span> <span class="ext">SH</span></span><span class="tree-desc">macOS/Linux browser installer (no PowerShell needed)</span></div>
+            <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">src/CSharpAuto.Framework/</span></span><span class="tree-desc">Reusable automation engine library</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Base/</span> <span class="ext cs">C#</span></span><span class="tree-desc">BasePage (actions + Expect*Async) &amp; BaseTest (lifecycle)</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Config/</span> <span class="ext cs">C#</span></span><span class="tree-desc">TestSettings (Validate) &amp; ConfigManager (JSON + ENV)</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Drivers/</span> <span class="ext cs">C#</span></span><span class="tree-desc">BrowserFactory &amp; thread-safe BrowserPool lease pool</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Pages/SauceDemo/</span> <span class="ext cs">C#</span></span><span class="tree-desc">6 Page Objects + lazy SauceDemoApp facade</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">Reporting/</span> <span class="ext cs">C#</span></span><span class="tree-desc">StepLogger, TestRunRecorder &amp; HtmlReportGenerator</span></div>
+            <div class="tree-row"><span class="tree-path">│   └── <span class="tree-dir">Utils/</span> <span class="ext cs">C#</span></span><span class="tree-desc">RetryHelper, WaitHelper, NetworkInterceptor, StorageState, DataFactory, ArtifactHelper</span></div>
+            <div class="tree-row"><span class="tree-path">├── <span class="tree-dir">tests/CSharpAuto.Tests/</span></span><span class="tree-desc">Parallel NUnit 4 test project</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── AssemblyHooks.cs <span class="ext cs">C#</span></span><span class="tree-desc">[SetUpFixture] disposes BrowserPool &amp; builds HTML report</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── appsettings.json <span class="ext json">JSON</span></span><span class="tree-desc">Default runtime settings (+ appsettings.staging.json)</span></div>
+            <div class="tree-row"><span class="tree-path">│   ├── <span class="tree-dir">TestData/</span> <span class="ext cs">C#</span></span><span class="tree-desc">SauceDemoUsers credentials &amp; domain constants</span></div>
+            <div class="tree-row"><span class="tree-path">│   └── <span class="tree-dir">SauceDemo/</span> <span class="ext cs">C#</span></span><span class="tree-desc">SauceDemoTestBase, LoginTests, InventoryTests, CheckoutE2ETests</span></div>
+            <div class="tree-row"><span class="tree-path">└── <span class="tree-dir">TestArtifacts/</span> (gitignored)</span><span class="tree-desc">Generated reports/, screenshots/, traces/, videos/, auth/</span></div>
+          </div>
+        </div>
+      </section>
 
-      <div class="diagram-box">
-        <svg viewBox="0 0 860 220" width="840" xmlns="http://www.w3.org/2000/svg" aria-label="BrowserPool Lifecycle">
-          <defs>
-            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
-            </marker>
-          </defs>
-          <rect x="15" y="25" width="170" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="30" y="53" fill="#38bdf8" font-size="13" font-weight="700" font-family="sans-serif">1. [SetUp]</text>
-          <text x="30" y="74" fill="#cbd5e1" font-size="11.5" font-family="monospace">AcquireAsync()</text>
-          <text x="30" y="89" fill="#94a3b8" font-size="10.5" font-family="sans-serif">Checkout idle browser</text>
+      <!-- 03. BROWSERPOOL LIFECYCLE -->
+      <section class="doc-section" id="lifecycle">
+        <div class="sec-head">
+          <h2><span class="sec-num">03</span>BrowserPool &amp; Parallel Lifecycle</h2>
+        </div>
+        <p>
+          Playwright .NET's <code>IPlaywright</code> and <code>IBrowser</code> instances are not thread-safe for
+          concurrent calls, yet launching a new browser process per test wastes seconds.
+          <code>BrowserPool</code> uses an <strong>exclusive lease pattern</strong> via <code>ConcurrentBag&lt;BrowserLease&gt;</code>:
+        </p>
 
-          <rect x="230" y="25" width="180" height="72" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
-          <text x="245" y="53" fill="#a78bfa" font-size="13" font-weight="700" font-family="sans-serif">2. Isolated Context</text>
-          <text x="245" y="74" fill="#cbd5e1" font-size="11.5" font-family="monospace">NewContext + NewPage</text>
-          <text x="245" y="89" fill="#94a3b8" font-size="10.5" font-family="sans-serif">Fresh cookies &amp; storage</text>
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 220" width="840" xmlns="http://www.w3.org/2000/svg" aria-label="BrowserPool Lifecycle">
+            <defs>
+              <marker id="bnGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ECB81" />
+              </marker>
+            </defs>
+            <rect x="15" y="25" width="170" height="72" rx="10" fill="#1E2329" stroke="#FCD535" stroke-width="1.5"/>
+            <text x="30" y="53" fill="#FCD535" font-size="13" font-weight="700" font-family="sans-serif">1. [SetUp]</text>
+            <text x="30" y="74" fill="#EAECEF" font-size="11.5" font-family="monospace">AcquireAsync()</text>
+            <text x="30" y="89" fill="#848E9C" font-size="10.5" font-family="sans-serif">Exclusive browser lease</text>
 
-          <rect x="455" y="25" width="175" height="72" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="470" y="53" fill="#22c55e" font-size="13" font-weight="700" font-family="sans-serif">3. Test Execution</text>
-          <text x="470" y="74" fill="#cbd5e1" font-size="11.5" font-family="monospace">StepAsync + Expect</text>
-          <text x="470" y="89" fill="#94a3b8" font-size="10.5" font-family="sans-serif">Tracing &amp; error hooks on</text>
+            <rect x="230" y="25" width="180" height="72" rx="10" fill="#1E2329" stroke="#F0B90B" stroke-width="1.5"/>
+            <text x="245" y="53" fill="#F0B90B" font-size="13" font-weight="700" font-family="sans-serif">2. Isolated Context</text>
+            <text x="245" y="74" fill="#EAECEF" font-size="11.5" font-family="monospace">NewContext + NewPage</text>
+            <text x="245" y="89" fill="#848E9C" font-size="10.5" font-family="sans-serif">Fresh cookies &amp; storage</text>
 
-          <rect x="675" y="25" width="170" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x="690" y="53" fill="#f59e0b" font-size="13" font-weight="700" font-family="sans-serif">4. [TearDown]</text>
-          <text x="690" y="74" fill="#cbd5e1" font-size="11.5" font-family="monospace">Close Context</text>
-          <text x="690" y="89" fill="#94a3b8" font-size="10.5" font-family="sans-serif">Release lease to pool</text>
+            <rect x="455" y="25" width="175" height="72" rx="10" fill="#1E2329" stroke="#0ECB81" stroke-width="1.5"/>
+            <text x="470" y="53" fill="#0ECB81" font-size="13" font-weight="700" font-family="sans-serif">3. Test Execution</text>
+            <text x="470" y="74" fill="#EAECEF" font-size="11.5" font-family="monospace">StepAsync + Expect</text>
+            <text x="470" y="89" fill="#848E9C" font-size="10.5" font-family="sans-serif">Tracing &amp; error capture</text>
 
-          <line x1="185" y1="61" x2="228" y2="61" stroke="#22c55e" stroke-width="2" marker-end="url(#arr2)"/>
-          <line x1="410" y1="61" x2="453" y2="61" stroke="#22c55e" stroke-width="2" marker-end="url(#arr2)"/>
-          <line x1="630" y1="61" x2="673" y2="61" stroke="#22c55e" stroke-width="2" marker-end="url(#arr2)"/>
+            <rect x="675" y="25" width="170" height="72" rx="10" fill="#1E2329" stroke="#FCD535" stroke-width="1.5"/>
+            <text x="690" y="53" fill="#FCD535" font-size="13" font-weight="700" font-family="sans-serif">4. [TearDown]</text>
+            <text x="690" y="74" fill="#EAECEF" font-size="11.5" font-family="monospace">Close Context</text>
+            <text x="690" y="89" fill="#848E9C" font-size="10.5" font-family="sans-serif">Return healthy browser</text>
 
-          <!-- Return loop -->
-          <path d="M 760 97 L 760 140 L 100 140 L 100 99" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
-          <text x="275" y="133" fill="#38bdf8" font-size="11.5" font-family="sans-serif">Healthy IBrowser returned to ConcurrentBag for next parallel test (~15ms context spin-up)</text>
+            <line x1="185" y1="61" x2="228" y2="61" stroke="#0ECB81" stroke-width="2" marker-end="url(#bnGreen)"/>
+            <line x1="410" y1="61" x2="453" y2="61" stroke="#0ECB81" stroke-width="2" marker-end="url(#bnGreen)"/>
+            <line x1="630" y1="61" x2="673" y2="61" stroke="#0ECB81" stroke-width="2" marker-end="url(#bnGreen)"/>
 
-          <!-- Global Teardown -->
-          <rect x="190" y="164" width="480" height="44" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
-          <text x="215" y="191" fill="#e2e8f0" font-size="12" font-family="monospace">[OneTimeTearDown] AssemblyHooks &rarr; BrowserPool.DisposeAllAsync() + HtmlReportGenerator</text>
-        </svg>
-      </div>
+            <path d="M 760 97 L 760 140 L 100 140 L 100 99" fill="none" stroke="#FCD535" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#bnGreen)"/>
+            <text x="275" y="133" fill="#FCD535" font-size="11.5" font-family="sans-serif">Healthy IBrowser returned to pool for next parallel test (~15ms context spin-up)</text>
 
-      <div class="callout tip">
-        <strong>Why <code>[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]</code> matters:</strong>
-        NUnit creates a dedicated test class instance per test method, so fields like <code>Page</code>,
-        <code>Context</code>, <code>App</code>, and <code>Steps</code> are never shared across parallel test runs.
-      </div>
-    </section>
+            <rect x="190" y="164" width="480" height="44" rx="8" fill="#181A20" stroke="#3B424D" stroke-width="1.5"/>
+            <text x="215" y="191" fill="#EAECEF" font-size="12" font-family="monospace">[OneTimeTearDown] AssemblyHooks &rarr; BrowserPool.DisposeAllAsync() + HtmlReport</text>
+          </svg>
+        </div>
 
-    <!-- 4. CONFIGURATION -->
-    <section class="doc-section" id="configuration">
-      <h2>4. Configuration &amp; Multi-Environment Layering</h2>
-      <p>
-        <code>ConfigManager</code> resolves configuration in strict priority order (highest wins) and invokes
-        <code>TestSettings.Validate()</code> at startup so misconfigurations fail fast with clear error messages:
-      </p>
-      <ol>
-        <li>Direct shorthand environment variables (<code>BASE_URL</code>, <code>BROWSER</code>, <code>HEADLESS</code>, <code>SLOW_MO</code>, <code>TRACE_MODE</code>, <code>RECORD_VIDEO</code>, <code>REUSE_BROWSER</code>, <code>GENERATE_HTML_REPORT</code>)</li>
-        <li>Prefixed environment variables (<code>AUTO_TestSettings__DefaultTimeoutMs=20000</code>)</li>
-        <li>Environment JSON file (<code>appsettings.{TEST_ENV}.json</code> when <code>TEST_ENV</code> is set)</li>
-        <li>Base <code>tests/CSharpAuto.Tests/appsettings.json</code></li>
-        <li>Strongly-typed defaults in <code>TestSettings.cs</code></li>
-      </ol>
+        <div class="callout green">
+          <div>
+            <strong>Zero Shared Mutable State:</strong> <code>BaseTest</code> applies
+            <code>[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]</code>, so every parallel test method receives
+            its own isolated instance of <code>Page</code>, <code>Context</code>, <code>App</code>, and <code>Steps</code>.
+          </div>
+        </div>
+      </section>
 
-      <table>
-        <thead>
-          <tr><th>Setting Key</th><th>Env Override</th><th>Default</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>BaseUrl</code></td><td><code>BASE_URL</code></td><td><code>https://www.saucedemo.com</code></td><td>Base URL for relative <code>NavigateAsync("/")</code> calls</td></tr>
-          <tr><td><code>Browser</code></td><td><code>BROWSER</code></td><td><code>chromium</code></td><td>Target engine: <code>chromium</code>, <code>firefox</code>, or <code>webkit</code></td></tr>
-          <tr><td><code>Headless</code></td><td><code>HEADLESS</code></td><td><code>true</code></td><td>Set <code>false</code> to watch browser execution locally</td></tr>
-          <tr><td><code>SlowMo</code></td><td><code>SLOW_MO</code></td><td><code>0</code></td><td>Milliseconds pause between Playwright actions for debugging</td></tr>
-          <tr><td><code>TraceMode</code></td><td><code>TRACE_MODE</code></td><td><code>OnFailure</code></td><td><code>Off</code>, <code>OnFailure</code>, or <code>Always</code></td></tr>
-          <tr><td><code>ScreenshotOnFailure</code></td><td><code>AUTO_TestSettings__ScreenshotOnFailure</code></td><td><code>true</code></td><td>Saves full-page PNG on failed tests and attaches to NUnit</td></tr>
-          <tr><td><code>RecordVideo</code></td><td><code>RECORD_VIDEO</code></td><td><code>false</code></td><td>Records WebM video per test under <code>TestArtifacts/videos/</code></td></tr>
-          <tr><td><code>ReuseBrowserPerWorker</code></td><td><code>REUSE_BROWSER</code></td><td><code>true</code></td><td>Enables <code>BrowserPool</code> process reuse across parallel workers</td></tr>
-          <tr><td><code>CaptureConsoleErrors</code></td><td><code>AUTO_TestSettings__CaptureConsoleErrors</code></td><td><code>true</code></td><td>Captures JS <code>console.error</code> &amp; uncaught <code>pageerror</code> events</td></tr>
-          <tr><td><code>GenerateHtmlReport</code></td><td><code>GENERATE_HTML_REPORT</code></td><td><code>true</code></td><td>Generates <code>TestArtifacts/reports/test-report.html</code></td></tr>
-        </tbody>
-      </table>
-    </section>
+      <!-- 04. CONFIGURATION -->
+      <section class="doc-section" id="configuration">
+        <div class="sec-head">
+          <h2><span class="sec-num">04</span>Configuration &amp; Multi-Environment Layering</h2>
+        </div>
+        <p>
+          <code>ConfigManager</code> merges settings in descending priority and runs <code>TestSettings.Validate()</code>
+          at startup so bad URLs or unsupported browser names fail immediately:
+          <strong>Direct Env Vars &gt; <code>AUTO_</code> Prefixed Env Vars &gt; <code>appsettings.{TEST_ENV}.json</code> &gt; <code>appsettings.json</code> &gt; C# Defaults</strong>.
+        </p>
 
-    <!-- 5. PAGE OBJECT MODEL -->
-    <section class="doc-section" id="pom">
-      <h2>5. Page Object Model (POM) Guidelines</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Setting Key</th><th>Env Override</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BaseUrl</code></td><td><code>BASE_URL</code></td><td><code>https://www.saucedemo.com</code></td><td>Base URL for relative <code>NavigateAsync("/")</code> calls</td></tr>
+              <tr><td><code>Browser</code></td><td><code>BROWSER</code></td><td><code>chromium</code></td><td>Target engine: <code>chromium</code>, <code>firefox</code>, or <code>webkit</code></td></tr>
+              <tr><td><code>Headless</code></td><td><code>HEADLESS</code></td><td><code>true</code></td><td>Set <code>false</code> to watch browser execution visibly</td></tr>
+              <tr><td><code>SlowMo</code></td><td><code>SLOW_MO</code></td><td><code>0</code></td><td>Pause (ms) between Playwright actions for live debugging</td></tr>
+              <tr><td><code>TraceMode</code></td><td><code>TRACE_MODE</code></td><td><code>OnFailure</code></td><td><code>Off</code>, <code>OnFailure</code>, or <code>Always</code></td></tr>
+              <tr><td><code>ScreenshotOnFailure</code></td><td><code>AUTO_TestSettings__ScreenshotOnFailure</code></td><td><code>true</code></td><td>Captures full-page PNG on failed tests and attaches to NUnit</td></tr>
+              <tr><td><code>RecordVideo</code></td><td><code>RECORD_VIDEO</code></td><td><code>false</code></td><td>Records WebM video per test under <code>TestArtifacts/videos/</code></td></tr>
+              <tr><td><code>ReuseBrowserPerWorker</code></td><td><code>REUSE_BROWSER</code></td><td><code>true</code></td><td>Enables <code>BrowserPool</code> reuse across parallel workers</td></tr>
+              <tr><td><code>CaptureConsoleErrors</code></td><td><code>AUTO_TestSettings__CaptureConsoleErrors</code></td><td><code>true</code></td><td>Captures browser <code>console.error</code> &amp; uncaught <code>pageerror</code></td></tr>
+              <tr><td><code>GenerateHtmlReport</code></td><td><code>GENERATE_HTML_REPORT</code></td><td><code>true</code></td><td>Outputs <code>TestArtifacts/reports/test-report.html</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <h3>Locator Priority Pyramid</h3>
-      <p>Choose selectors from top to bottom to keep tests resilient against styling refactors:</p>
-      <ol>
-        <li><strong>Test IDs (Best):</strong> <code>Page.Locator("[data-test='login-button']")</code> or <code>Page.GetByTestId("...")</code></li>
-        <li><strong>Accessible Roles &amp; Labels:</strong> <code>Page.GetByRole(AriaRole.Button, new() { Name = "Add to cart" })</code></li>
-        <li><strong>Visible Text / Placeholder:</strong> <code>Page.GetByPlaceholder("First Name")</code></li>
-        <li><strong>Scoped CSS (Last Resort):</strong> Avoid brittle XPath chains or generated utility classes.</li>
-      </ol>
+      <!-- 05. PAGE OBJECT MODEL -->
+      <section class="doc-section" id="pom">
+        <div class="sec-head">
+          <h2><span class="sec-num">05</span>Page Object Model (POM) Guide</h2>
+        </div>
 
-      <h3>POM Design Rules</h3>
-      <ul>
-        <li><strong>Expose <code>ILocator</code> properties</strong> lazily (do not cache <code>IElementHandle</code>).</li>
-        <li><strong>Return the next Page Object</strong> from navigation methods (e.g., <code>cartPage.ProceedToCheckoutAsync()</code> returns <code>CheckoutStepOnePage</code>) and wait for its ready landmark.</li>
-        <li><strong>Group pages behind an App Facade</strong> (e.g., <code>SauceDemoApp</code>) so tests access <code>App.Login</code>, <code>App.Inventory</code>, <code>App.Cart</code> cleanly.</li>
-        <li><strong>Keep assertions in tests</strong> (or explicit <code>Expect*</code> methods), never silently swallow failures inside page actions.</li>
-      </ul>
-    </section>
+        <div class="feature-grid">
+          <div class="f-card">
+            <div class="f-icon">1</div>
+            <h4>Test IDs First</h4>
+            <p>Prefer <code>[data-test='...']</code> or <code>GetByTestId</code> for immune-to-CSS-refactor stability.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">2</div>
+            <h4>ARIA Roles &amp; Labels</h4>
+            <p>Use <code>GetByRole(AriaRole.Button, ...)</code> and <code>GetByLabel</code> to verify accessibility too.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">3</div>
+            <h4>Fluent Navigation</h4>
+            <p>Return the destination Page Object (e.g., <code>OpenCartAsync()</code> &rarr; <code>CartPage</code>) after waiting for its landmark.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">4</div>
+            <h4>Lazy App Facade</h4>
+            <p>Expose pages through <code>SauceDemoApp</code> so tests read cleanly as <code>App.Login</code>, <code>App.Inventory</code>, <code>App.Cart</code>.</p>
+          </div>
+        </div>
+      </section>
 
-    <!-- 6. UTILITIES & REPORTING -->
-    <section class="doc-section" id="utilities">
-      <h2>6. Utilities &amp; Reporting Reference</h2>
-      <p>Click a tab below to inspect each built-in framework utility and copy ready-to-use C# examples:</p>
+      <!-- 06. UTILITIES -->
+      <section class="doc-section" id="utilities">
+        <div class="sec-head">
+          <h2><span class="sec-num">06</span>Utilities &amp; Reporting Reference</h2>
+        </div>
+        <p>Select a module tab to inspect its location and copy production-ready C# snippets:</p>
 
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="tab-step" type="button">StepLogger &amp; HTML Report</button>
-        <button class="tab-btn" data-tab="tab-network" type="button">NetworkInterceptor</button>
-        <button class="tab-btn" data-tab="tab-wait" type="button">WaitHelper</button>
-        <button class="tab-btn" data-tab="tab-retry" type="button">RetryHelper</button>
-        <button class="tab-btn" data-tab="tab-auth" type="button">StorageStateManager</button>
-        <button class="tab-btn" data-tab="tab-data" type="button">TestDataFactory</button>
-      </div>
+        <div class="bn-tabs" role="tablist">
+          <button class="bn-tab active" data-tab="tab-step" type="button">StepLogger &amp; HTML Report</button>
+          <button class="bn-tab" data-tab="tab-network" type="button">NetworkInterceptor</button>
+          <button class="bn-tab" data-tab="tab-wait" type="button">WaitHelper</button>
+          <button class="bn-tab" data-tab="tab-retry" type="button">RetryHelper</button>
+          <button class="bn-tab" data-tab="tab-auth" type="button">StorageStateManager</button>
+          <button class="bn-tab" data-tab="tab-data" type="button">TestDataFactory</button>
+        </div>
 
-      <div class="tab-panel active" id="tab-step">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Reporting/StepLogger.cs</code> &amp; <code>HtmlReportGenerator.cs</code></p>
-        <p>Wrap logical test actions in <code>StepAsync</code>. Each step's duration and pass/fail status is printed in real time and rendered inside <code>TestArtifacts/reports/test-report.html</code> along with failure screenshots and trace links.</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>StepAsync usage inside any BaseTest</span><button class="copy-btn" type="button">Copy</button></div>
+        <div class="tab-panel active" id="tab-step">
+          <p><code>src/CSharpAuto.Framework/Reporting/StepLogger.cs</code> &amp; <code>HtmlReportGenerator.cs</code> &mdash; Logs timed steps to NUnit console and embeds them into <code>TestArtifacts/reports/test-report.html</code>.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>StepAsync inside BaseTest</span><button class="copy-btn" type="button">Copy</button></div>
 <pre><code>var cartPage = await StepAsync("Add backpack and open cart", async () =&gt;
 {
     await inventoryPage.AddProductToCartAsync("Sauce Labs Backpack");
@@ -688,99 +1334,93 @@
 
 await StepAsync("Verify cart badge shows 1 item", () =&gt;
     inventoryPage.ExpectTextAsync(inventoryPage.CartBadge, "1"));</code></pre>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-network">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Utils/NetworkInterceptor.cs</code></p>
-        <p>Intercept browser traffic via Playwright routing to mock backend APIs, simulate 500 errors, capture requests, or block heavy assets (images/fonts/analytics) to accelerate UI suites.</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>Mocking JSON APIs &amp; blocking images</span><button class="copy-btn" type="button">Copy</button></div>
-<pre><code>// 1. Speed up UI tests by blocking heavy media/images
+        <div class="tab-panel" id="tab-network">
+          <p><code>src/CSharpAuto.Framework/Utils/NetworkInterceptor.cs</code> &mdash; Block heavy media assets, mock backend JSON APIs, inject network failures, or capture HTTP requests.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>Blocking assets &amp; mocking JSON</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>// Block images/fonts for ultra-fast UI execution
 await App.Network.BlockResourcesAsync("image", "font", "media");
 
-// 2. Stub an API endpoint with deterministic JSON
+// Mock a JSON endpoint deterministically
 await App.Network.MockJsonAsync("**/api/v1/profile", new { Name = "Ada", Role = "Admin" });
 
-// 3. Simulate a network outage to test UI error banners
+// Simulate network error to verify UI fallback banner
 await App.Network.FailRequestAsync("**/api/v1/checkout");
 
-// 4. Capture outgoing requests for assertion
+// Capture matching outgoing requests
 var requests = App.Network.CaptureRequests("/api/v1/orders");</code></pre>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-wait">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Utils/WaitHelper.cs</code></p>
-        <p>Use when synchronizing UI clicks with specific backend HTTP responses or waiting on asynchronous state transitions.</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>Triggering an action and awaiting its API response</span><button class="copy-btn" type="button">Copy</button></div>
-<pre><code>// Avoid race conditions by registering the response waiter BEFORE clicking
-var response = await WaitHelper.TriggerAndWaitForResponseAsync(
+        <div class="tab-panel" id="tab-wait">
+          <p><code>src/CSharpAuto.Framework/Utils/WaitHelper.cs</code> &mdash; Race-free API response synchronization and async condition polling.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>Synchronizing UI click with HTTP response</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>var response = await WaitHelper.TriggerAndWaitForResponseAsync(
     Page,
     triggerAction: () =&gt; Page.GetByRole(AriaRole.Button, new() { Name = "Save" }).ClickAsync(),
     urlSubstring: "/api/orders",
     expectedStatus: 201);
 
-// Poll an arbitrary async condition with explicit timeout
 await WaitHelper.WaitUntilAsync(
     condition: async () =&gt; await Page.Locator(".job-status").InnerTextAsync() == "Completed",
     timeout: TimeSpan.FromSeconds(15),
-    failureMessage: "Background job did not complete in time.");</code></pre>
+    failureMessage: "Background job did not finish in time.");</code></pre>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-retry">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Utils/RetryHelper.cs</code></p>
-        <p>Exponential-backoff retry helper for external API calls, test data seeding, or eventual-consistency checks (do not use it to replace Playwright's built-in locator auto-waiting).</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>Exponential backoff retry</span><button class="copy-btn" type="button">Copy</button></div>
+        <div class="tab-panel" id="tab-retry">
+          <p><code>src/CSharpAuto.Framework/Utils/RetryHelper.cs</code> &mdash; Exponential-backoff async retries for external APIs and eventual consistency.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>Exponential-backoff retry</span><button class="copy-btn" type="button">Copy</button></div>
 <pre><code>var orderId = await RetryHelper.ExecuteAsync(
     action: () =&gt; apiClient.FetchLatestOrderIdAsync(userId),
     maxAttempts: 4,
     initialDelayMs: 300,
     backoffFactor: 2.0,
     shouldRetry: ex =&gt; ex is HttpRequestException);</code></pre>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-auth">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Utils/StorageStateManager.cs</code></p>
-        <p>Save authenticated cookies and <code>localStorage</code> once, then inject the saved JSON into subsequent test fixtures by overriding <code>BaseTest.StorageStatePath</code> — skipping UI login completely.</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>Reusing authentication state across tests</span><button class="copy-btn" type="button">Copy</button></div>
-<pre><code>// Save after logging in once (e.g., in a [OneTimeSetUp] fixture)
+        <div class="tab-panel" id="tab-auth">
+          <p><code>src/CSharpAuto.Framework/Utils/StorageStateManager.cs</code> &mdash; Save cookies + localStorage once and inject via <code>BaseTest.StorageStatePath</code> to skip repeated UI logins.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>Reusing authentication storage state</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code>// Save once after login
 await StorageStateManager.SaveAsync(Context, Settings, profileName: "standard_user");
 
-// Reuse in any BaseTest subclass:
+// Inject automatically in any test fixture
 public sealed class FastAuthenticatedTests : BaseTest
 {
     protected override string? StorageStatePath =&gt;
         StorageStateManager.TryGetExisting(Settings, "standard_user");
 }</code></pre>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-data">
-        <p><strong>Location:</strong> <code>src/CSharpAuto.Framework/Utils/TestDataFactory.cs</code></p>
-        <p>Generates collision-free IDs, emails, and realistic shipping profiles for parallel tests so concurrent workers never overwrite each other's records.</p>
-        <div class="code-wrap">
-          <div class="code-head"><span>Dynamic test data generation</span><button class="copy-btn" type="button">Copy</button></div>
+        <div class="tab-panel" id="tab-data">
+          <p><code>src/CSharpAuto.Framework/Utils/TestDataFactory.cs</code> &mdash; Collision-free dynamic IDs, emails, and shipping profiles for parallel workers.</p>
+          <div class="code-wrap">
+            <div class="code-head"><span>Dynamic parallel-safe test data</span><button class="copy-btn" type="button">Copy</button></div>
 <pre><code>var shipping = TestDataFactory.CreateShippingProfile();
 var uniqueEmail = TestDataFactory.UniqueEmail("checkout");
 var runId = TestDataFactory.UniqueId(10);</code></pre>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. ADDING A NEW PAGE -->
-    <section class="doc-section" id="new-page">
-      <h2>7. Step-by-Step: Adding a New Testing Page</h2>
-      <p>Follow this 3-step blueprint whenever you onboard a new application or feature area:</p>
+      <!-- 07. ADD NEW PAGE -->
+      <section class="doc-section" id="new-page">
+        <div class="sec-head">
+          <h2><span class="sec-num">07</span>Step-by-Step: Adding a New Testing Page</h2>
+        </div>
 
-      <h3>Step 1 — Create the Page Object under <code>src/CSharpAuto.Framework/Pages/&lt;AppName&gt;/</code></h3>
-      <div class="code-wrap">
-        <div class="code-head"><span>src/CSharpAuto.Framework/Pages/DemoApp/ContactPage.cs</span><button class="copy-btn" type="button">Copy</button></div>
+        <h3>1. Create a Page Object under <code>src/CSharpAuto.Framework/Pages/&lt;AppName&gt;/</code></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span>src/CSharpAuto.Framework/Pages/DemoApp/ContactPage.cs</span><button class="copy-btn" type="button">Copy</button></div>
 <pre><code>using CSharpAuto.Framework.Base;
 using CSharpAuto.Framework.Config;
 using Microsoft.Playwright;
@@ -808,11 +1448,11 @@ public sealed class ContactPage(IPage page, TestSettings? settings = null) : Bas
         await ClickAsync(SubmitButton);
     }
 }</code></pre>
-      </div>
+        </div>
 
-      <h3>Step 2 — Add a Parallel-Safe NUnit Fixture under <code>tests/CSharpAuto.Tests/&lt;AppName&gt;/</code></h3>
-      <div class="code-wrap">
-        <div class="code-head"><span>tests/CSharpAuto.Tests/DemoApp/ContactTests.cs</span><button class="copy-btn" type="button">Copy</button></div>
+        <h3>2. Create a Parallel-Safe NUnit Fixture under <code>tests/CSharpAuto.Tests/&lt;AppName&gt;/</code></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span>tests/CSharpAuto.Tests/DemoApp/ContactTests.cs</span><button class="copy-btn" type="button">Copy</button></div>
 <pre><code>using CSharpAuto.Framework.Base;
 using CSharpAuto.Framework.Pages.DemoApp;
 using CSharpAuto.Framework.Utils;
@@ -831,128 +1471,178 @@ public sealed class ContactTests : BaseTest
         var contactPage = new ContactPage(Page, Settings);
         var email = TestDataFactory.UniqueEmail("visitor");
 
-        await StepAsync("Open contact form and submit inquiry", async () =&gt;
+        await StepAsync("Submit contact inquiry", async () =&gt;
         {
             await contactPage.OpenAsync();
             await contactPage.SubmitFormAsync(email, "Hello from automated test!");
         });
 
-        await StepAsync("Verify confirmation message", () =&gt;
+        await StepAsync("Verify confirmation banner", () =&gt;
             contactPage.ExpectContainsTextAsync(contactPage.ConfirmationBanner, "Thanks"));
     }
 }</code></pre>
-      </div>
+        </div>
+      </section>
 
-      <h3>Step 3 — Target the new URL via <code>appsettings.json</code> or CLI</h3>
-      <div class="code-wrap">
-        <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div>
-<pre><code>BASE_URL=https://your-testing-site.example dotnet test --filter "Category=Contact"</code></pre>
-      </div>
-    </section>
+      <!-- 08. CLI BUILDER & CI/CD -->
+      <section class="doc-section" id="cli-ci">
+        <div class="sec-head">
+          <h2><span class="sec-num">08</span>Interactive CLI Builder &amp; CI/CD</h2>
+        </div>
+        <p>Configure your run options below to generate the exact command for Terminal or CI:</p>
 
-    <!-- 8. CLI, DEBUGGING & CI/CD -->
-    <section class="doc-section" id="cli-ci">
-      <h2>8. CLI Cheat Sheet, Debugging &amp; CI/CD</h2>
-      <div class="code-wrap">
-        <div class="code-head"><span>Common Commands</span><button class="copy-btn" type="button">Copy</button></div>
-<pre><code># 1. Build (strict: warnings treated as errors)
-dotnet build
+        <div class="builder">
+          <div class="builder-grid">
+            <div class="field">
+              <label for="bBrowser">Browser Engine</label>
+              <select id="bBrowser">
+                <option value="chromium">Chromium (Default)</option>
+                <option value="firefox">Firefox</option>
+                <option value="webkit">WebKit (Safari)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bMode">Execution Mode</label>
+              <select id="bMode">
+                <option value="headless">Headless (Fastest)</option>
+                <option value="headed">Headed + SlowMo 200ms</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bCategory">Test Filter</label>
+              <select id="bCategory">
+                <option value="all">All Tests (11)</option>
+                <option value="Smoke">Category=Smoke</option>
+                <option value="Inventory">Category=Inventory</option>
+                <option value="E2E">Category=E2E</option>
+                <option value="Performance">Category=Performance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bTrace">Playwright Trace</label>
+              <select id="bTrace">
+                <option value="OnFailure">OnFailure (Default)</option>
+                <option value="Always">Always</option>
+                <option value="Off">Off</option>
+              </select>
+            </div>
+          </div>
 
-# 2. Install Playwright browsers (chromium | firefox | webkit)
-./scripts/install-browsers.sh chromium
+          <div class="builder-output">
+            <code id="generatedCmd">dotnet test</code>
+            <button class="btn-gold" id="copyBuiltCmd" type="button">Copy Command</button>
+          </div>
+        </div>
 
-# 3. Run all tests in parallel (generates TestArtifacts/reports/test-report.html)
-dotnet test
-
-# 4. Debug visibly in headed mode with slow motion and trace recording
-HEADLESS=false SLOW_MO=250 TRACE_MODE=Always dotnet test --filter "Name~FullPurchaseFlow"
-
-# 5. Run against Firefox or WebKit
-./scripts/install-browsers.sh firefox
-BROWSER=firefox dotnet test
-
-# 6. Run with environment-specific config file (appsettings.staging.json)
-TEST_ENV=staging dotnet test
-
-# 7. Open the generated HTML Test Report (macOS)
+        <div class="code-wrap">
+          <div class="code-head"><span>Trace Viewer &amp; Reporting Commands</span><button class="copy-btn" type="button">Copy</button></div>
+<pre><code># Open the generated HTML Test Execution Report (macOS)
 open TestArtifacts/reports/test-report.html
 
-# 8. Inspect a saved Playwright Trace (.zip) in the interactive Trace Viewer
+# Inspect any saved Playwright Trace (.zip) in the interactive Trace Viewer
 tests/CSharpAuto.Tests/bin/Debug/net11.0/.playwright/node/darwin-arm64/node \
   tests/CSharpAuto.Tests/bin/Debug/net11.0/.playwright/package/cli.js \
   show-trace TestArtifacts/traces/&lt;trace-file&gt;.zip</code></pre>
-      </div>
+        </div>
 
-      <div class="callout warn">
-        <strong>CI/CD Pipeline Template Included:</strong>
-        See <code>docs/ci.sample.yml</code> (copy to <code>.github/workflows/ci.yml</code>) for a ready-to-use GitHub Actions workflow that builds the solution,
-        installs Chromium, runs the NUnit suite, and uploads <code>TestArtifacts/</code> (HTML report, screenshots, and
-        Playwright traces) on every push and pull request.
-      </div>
-    </section>
+        <div class="callout">
+          <div>
+            <strong>CI/CD Pipeline Template Included:</strong>
+            Copy <code>docs/ci.sample.yml</code> to <code>.github/workflows/ci.yml</code> to enable automated GitHub
+            Actions builds, Chromium installs, parallel test runs, and <code>TestArtifacts/</code> report uploads.
+          </div>
+        </div>
+      </section>
 
-    <!-- 9. BEST PRACTICES -->
-    <section class="doc-section" id="best-practices">
-      <h2>9. Best Practices vs Anti-Patterns</h2>
-      <table>
-        <thead>
-          <tr><th>Topic</th><th class="do">Do (Recommended)</th><th class="dont">Don't (Avoid)</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Waiting</strong></td>
-            <td>Use Playwright locators &amp; <code>Expect*Async</code> web-first assertions, or <code>WaitHelper</code> for API sync.</td>
-            <td>Never use <code>Thread.Sleep</code> or arbitrary <code>Task.Delay</code> to wait for UI elements.</td>
-          </tr>
-          <tr>
-            <td><strong>Parallelism</strong></td>
-            <td>Keep tests 100% independent, use <code>TestDataFactory</code>, and inherit from <code>BaseTest</code>.</td>
-            <td>Never store <code>IPage</code> or test data in <code>static</code> mutable fields or depend on test execution order.</td>
-          </tr>
-          <tr>
-            <td><strong>Selectors</strong></td>
-            <td>Prefer <code>[data-test='...']</code> and ARIA roles (<code>GetByRole</code>, <code>GetByLabel</code>).</td>
-            <td>Avoid deep CSS/XPath paths like <code>div &gt; div:nth-child(3) &gt; span</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Authentication</strong></td>
-            <td>Use <code>StorageStateManager</code> when dozens of tests require the same logged-in user.</td>
-            <td>Avoid testing login repeatedly inside non-auth specs if auth is slow or rate-limited.</td>
-          </tr>
-          <tr>
-            <td><strong>Diagnostics</strong></td>
-            <td>Wrap flows in <code>StepAsync(...)</code> and keep <code>TraceMode=OnFailure</code> + <code>ScreenshotOnFailure=true</code>.</td>
-            <td>Don't swallow exceptions inside Page Objects or disable failure artifacts in CI.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
+      <!-- 09. BEST PRACTICES -->
+      <section class="doc-section" id="best-practices">
+        <div class="sec-head">
+          <h2><span class="sec-num">09</span>Best Practices vs Anti-Patterns</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Area</th><th><span class="tag-green">DO (RECOMMENDED)</span></th><th><span class="tag-red">DON'T (AVOID)</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Waiting</strong></td>
+                <td>Use Playwright locators, <code>Expect*Async</code> assertions, and <code>WaitHelper</code>.</td>
+                <td>Never use <code>Thread.Sleep</code> or fixed <code>Task.Delay</code> for UI sync.</td>
+              </tr>
+              <tr>
+                <td><strong>Parallelism</strong></td>
+                <td>Keep every test independent, inherit <code>BaseTest</code>, and use <code>TestDataFactory</code>.</td>
+                <td>Never store <code>IPage</code> or test state in <code>static</code> mutable fields.</td>
+              </tr>
+              <tr>
+                <td><strong>Selectors</strong></td>
+                <td>Target <code>[data-test='...']</code>, ARIA roles (<code>GetByRole</code>), and labels.</td>
+                <td>Avoid brittle CSS/XPath chains like <code>div &gt; div:nth-child(3) &gt; span</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Authentication</strong></td>
+                <td>Save &amp; reuse session cookies with <code>StorageStateManager</code> for non-login suites.</td>
+                <td>Avoid repeating full UI login flows in 100+ downstream feature tests.</td>
+              </tr>
+              <tr>
+                <td><strong>Diagnostics</strong></td>
+                <td>Wrap milestones in <code>StepAsync(...)</code> and retain <code>TraceMode=OnFailure</code>.</td>
+                <td>Never swallow exceptions inside Page Objects or turn off failure artifacts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
 
   <script>
+    // Toast feedback
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
     // Theme toggle with persistence
     const html = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('csharpauto-guide-theme');
+    const savedTheme = localStorage.getItem('csharpauto-binance-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') {
       html.setAttribute('data-theme', savedTheme);
     }
-    function syncThemeBtn() {
-      const current = html.getAttribute('data-theme');
-      themeToggle.textContent = current === 'dark' ? 'Light' : 'Dark';
+    function syncTheme() {
+      themeToggle.textContent = html.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
     }
-    syncThemeBtn();
+    syncTheme();
     themeToggle.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
-      localStorage.setItem('csharpauto-guide-theme', next);
-      syncThemeBtn();
+      localStorage.setItem('csharpauto-binance-theme', next);
+      syncTheme();
     });
 
-    // Utility tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    // Hero widget tabs
+    document.querySelectorAll('.widget-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.widget-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.widget-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.wtab).classList.add('active');
+      });
+    });
+
+    // Utilities underline tabs
+    document.querySelectorAll('.bn-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bn-tab').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
@@ -960,23 +1650,60 @@ tests/CSharpAuto.Tests/bin/Debug/net11.0/.playwright/node/darwin-arm64/node \
     });
 
     // Copy buttons
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard');
+      } catch {
+        showToast('Select text to copy');
+      }
+    }
+
     document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
+      btn.addEventListener('click', () => {
         const code = btn.closest('.code-wrap').querySelector('pre').innerText;
-        try {
-          await navigator.clipboard.writeText(code);
-          btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
-        } catch {
-          btn.textContent = 'Select & Copy';
-        }
+        copyText(code);
       });
     });
 
-    // Live sidebar search/filter
+    // Interactive CLI Command Builder
+    const bBrowser = document.getElementById('bBrowser');
+    const bMode = document.getElementById('bMode');
+    const bCategory = document.getElementById('bCategory');
+    const bTrace = document.getElementById('bTrace');
+    const generatedCmd = document.getElementById('generatedCmd');
+
+    function updateCliCmd() {
+      const env = [];
+      if (bBrowser.value !== 'chromium') env.push(`BROWSER=${bBrowser.value}`);
+      if (bMode.value === 'headed') {
+        env.push('HEADLESS=false');
+        env.push('SLOW_MO=200');
+      }
+      if (bTrace.value !== 'OnFailure') env.push(`TRACE_MODE=${bTrace.value}`);
+
+      const prefix = env.length ? env.join(' ') + ' ' : '';
+      const filter = bCategory.value === 'all' ? '' : ` --filter "Category=${bCategory.value}"`;
+      generatedCmd.textContent = `${prefix}dotnet test${filter}`;
+    }
+
+    [bBrowser, bMode, bCategory, bTrace].forEach(el => el.addEventListener('change', updateCliCmd));
+    updateCliCmd();
+
+    document.getElementById('copyBuiltCmd').addEventListener('click', () => copyText(generatedCmd.textContent));
+
+    // Search + Cmd+K shortcut
     const searchInput = document.getElementById('searchInput');
     const sections = Array.from(document.querySelectorAll('section.doc-section'));
     const tocLinks = Array.from(document.querySelectorAll('#toc a'));
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
       sections.forEach(sec => {
@@ -987,7 +1714,7 @@ tests/CSharpAuto.Tests/bin/Debug/net11.0/.playwright/node/darwin-arm64/node \
       });
     });
 
-    // Active TOC highlight on scroll
+    // Scrollspy
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -996,7 +1723,8 @@ tests/CSharpAuto.Tests/bin/Debug/net11.0/.playwright/node/darwin-arm64/node \
           if (active) active.classList.add('active');
         }
       });
-    }, { rootMargin: '-20% 0px -70% 0px' });
+    }, { rootMargin: '-20% 0px -68% 0px' });
+
     sections.forEach(sec => observer.observe(sec));
   </script>
 </body>
